@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: reversemarket
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2 --bind 0.0.0.0:$PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: REVERSEMARKET_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: REVERSEMARKET_DB
+        value: /var/data/reversemarket.db
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
